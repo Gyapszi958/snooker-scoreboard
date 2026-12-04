@@ -24,3 +24,6 @@ Széles képernyőn automatikusan külön elrendezés jelenik meg: a játékosok
 
 
 9. verzió: Foul utáni Play Again / Replace balls választás, angol üzenetek, főmenü játékosnevekkel és 6/10/15 pirosas kezdéssel, teljes szélességű Stats.
+
+
+10. verzió: A Reds számláló a kiválasztott kezdő pirosgolyó-számot használja nevezőként. A Free Ball állapot bármely következő játékakcióval megszűnik. A Stats új mutatói: Balls potted és Total points. A Total points a játékos által szerzett pontokat tartalmazza, beleértve a foul miatt kapott pontokat is; a Balls potted a ténylegesen elrakott golyókat számolja.
