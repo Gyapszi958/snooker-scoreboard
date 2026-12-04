@@ -21,3 +21,6 @@ Széles képernyőn automatikusan külön elrendezés jelenik meg: a játékosok
 - Safety success: safety után safety vagy foul esetén sikeres, pot vagy missed pot esetén sikertelen.
 
 7. verzió: a Pontozás alcím eltávolítva; a Foul, Safety Shot és Missed Pot gombok egy sorban vannak. A Reds, Object ball, Points remaining és az asztalnál álló játékos előnye/hátránya megjelenik. A Best helyett Highest szerepel. A matematikailag már nem behozható hátrányban lévő játékos adatai halványak. Új Live pot success statisztika számolja az asztalon lévő pontoknál kisebb pontkülönbség mellett végrehajtott sikeres és sikertelen potkísérleteket.
+
+
+9. verzió: Foul utáni Play Again / Replace balls választás, angol üzenetek, főmenü játékosnevekkel és 6/10/15 pirosas kezdéssel, teljes szélességű Stats.

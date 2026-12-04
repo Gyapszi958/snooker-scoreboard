@@ -62,6 +62,13 @@
     #fallenCount{min-width:22px;text-align:center;font-size:20px;font-weight:bold}
     .modal-actions{display:flex;justify-content:flex-end;margin-top:12px}
     #desktopScoreboard,#desktopStats{display:none}
+    .setup-screen{max-width:520px;margin:8vh auto 0;background:#1c2b21;border:1px solid #344d39;border-radius:14px;padding:24px}
+    .setup-screen h1{grid-column:auto;white-space:normal;margin:0 0 22px}
+    .setup-screen label{display:block;color:#d7edce;font-weight:bold;margin:14px 0 5px}
+    .red-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 18px}
+    .red-options label{margin:0;border:1px solid #47604b;border-radius:8px;padding:12px;text-align:center;cursor:pointer}
+    .red-options input{width:auto;margin:0 5px 0 0;accent-color:#9cda76}
+    #startMatch{width:100%;background:#d69a36;color:#172017;font-size:16px}
     @media(min-width:650px){.balls{grid-template-columns:repeat(7,1fr)}.row.actions{grid-template-columns:repeat(4,1fr)}.players{grid-template-columns:minmax(0,1fr) minmax(170px,.8fr) minmax(0,1fr)}.player{padding:14px}.match-stats{font-size:12px}.match-stats>b{font-size:12px}.mini-stat strong{font-size:12px}}
     @media(min-width:900px){
       body{padding:22px 28px}.wrap{max-width:1320px}.header{margin:6px 0 18px}h1{font-size:34px}
@@ -78,7 +85,7 @@
       .balls{grid-template-columns:repeat(7,minmax(54px,1fr));gap:12px}.ball{width:54px;height:54px;font-size:17px}
       .foul{max-width:none;min-height:48px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row.shot-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.row.actions{grid-template-columns:repeat(5,minmax(0,1fr))}
       section.box>p{margin:10px 0 8px}.active-side{border-color:#9cda76!important}#desktopStats{display:block;margin:16px 0 0;padding:16px 20px}
-      #desktopStats .match-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;text-align:center;font-size:11px;max-width:900px;margin:0 auto}
+      #desktopStats .match-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;text-align:center;font-size:11px;width:100%;max-width:none;margin:0 auto}
       #desktopStats .match-stats>b{grid-column:1/-1;font-size:13px;text-align:center;margin-bottom:0}
       #desktopStats .mini-stat{border:1px solid #344d39;border-radius:8px;padding:6px 9px;font-size:11px}
       #desktopStats .mini-stat strong{font-size:12px}
@@ -86,7 +93,19 @@
   </style>
 </head>
 <body>
-<main class="wrap">
+<main class="setup-screen" id="mainMenu" hidden>
+  <h1>Snooker scoreboard</h1>
+  <label for="setupP1">Player 1</label><input id="setupP1" maxlength="30" placeholder="Player 1">
+  <label for="setupP2">Player 2</label><input id="setupP2" maxlength="30" placeholder="Player 2">
+  <label>Starting reds</label>
+  <div class="red-options">
+    <label><input type="radio" name="startingReds" value="6">6</label>
+    <label><input type="radio" name="startingReds" value="10">10</label>
+    <label><input type="radio" name="startingReds" value="15" checked>15</label>
+  </div>
+  <button id="startMatch" type="button">Save names & Start</button>
+</main>
+<main class="wrap" id="gameScreen">
   <header class="header"><h1>Snooker scoreboard</h1><button id="themeToggle" class="shot" type="button" aria-label="Change colour theme" title="Change colour theme">☾</button></header>
   <div class="box" id="desktopScoreboard"></div>
   <div class="box" id="frame"></div>
@@ -98,8 +117,6 @@
     <div class="row actions"><button class="switch" id="switch">Break-off</button><button class="undo" id="undo">UNDO</button><button class="finish" id="finish">End Frame</button><button class="reset" id="rerack">RE-RACK</button><button class="reset" id="reset">New Match</button></div>
     <div class="box" id="desktopStats"></div>
     <div class="msg" id="msg"></div>
-    <div class="row"><input id="p1" maxlength="30" placeholder="1. játékos"><input id="p2" maxlength="30" placeholder="2. játékos"></div>
-    <button id="rename" style="width:100%;background:#426a49;color:white">Nevek mentése</button>
   </section>
 </main>
 <div class="modal" id="dialog" role="dialog" aria-modal="true" aria-labelledby="foulTitle">
