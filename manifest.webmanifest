@@ -1,0 +1,17 @@
+{
+  "name": "Snooker Scoreboard",
+  "short_name": "Snooker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#015f46",
+  "theme_color": "#015f46",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
